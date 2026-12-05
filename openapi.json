@@ -1393,6 +1393,11 @@
                               "title": "Can Create",
                               "type": "boolean"
                             },
+                            "can_create_multisite": {
+                              "default": false,
+                              "title": "Can Create Multisite",
+                              "type": "boolean"
+                            },
                             "total_sites": {
                               "anyOf": [
                                 {
@@ -1589,6 +1594,14 @@
                               },
                               "title": "Regions",
                               "type": "array"
+                            },
+                            "recommended": {
+                              "description": "Accepting regions we recommend.",
+                              "items": {
+                                "type": "string"
+                              },
+                              "title": "Recommended",
+                              "type": "array"
                             }
                           },
                           "required": [
@@ -1674,6 +1687,25 @@
                         },
                         "data": {
                           "properties": {
+                            "multisite_mode": {
+                              "default": "disabled",
+                              "enum": [
+                                "disabled",
+                                "subdirectory"
+                              ],
+                              "title": "Multisite Mode",
+                              "type": "string"
+                            },
+                            "is_agency_site": {
+                              "default": false,
+                              "title": "Is Agency Site",
+                              "type": "boolean"
+                            },
+                            "is_agency_entitled": {
+                              "default": false,
+                              "title": "Is Agency Entitled",
+                              "type": "boolean"
+                            },
                             "id": {
                               "format": "uuid",
                               "title": "Id",
@@ -1799,6 +1831,19 @@
                               ],
                               "default": null,
                               "title": "Template Version"
+                            },
+                            "blueprint_id": {
+                              "anyOf": [
+                                {
+                                  "format": "uuid",
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "default": null,
+                              "title": "Blueprint Id"
                             },
                             "wp_version": {
                               "anyOf": [
@@ -8123,6 +8168,25 @@
                         },
                         "data": {
                           "properties": {
+                            "multisite_mode": {
+                              "default": "disabled",
+                              "enum": [
+                                "disabled",
+                                "subdirectory"
+                              ],
+                              "title": "Multisite Mode",
+                              "type": "string"
+                            },
+                            "is_agency_site": {
+                              "default": false,
+                              "title": "Is Agency Site",
+                              "type": "boolean"
+                            },
+                            "is_agency_entitled": {
+                              "default": false,
+                              "title": "Is Agency Entitled",
+                              "type": "boolean"
+                            },
                             "id": {
                               "format": "uuid",
                               "title": "Id",
@@ -8248,6 +8312,19 @@
                               ],
                               "default": null,
                               "title": "Template Version"
+                            },
+                            "blueprint_id": {
+                              "anyOf": [
+                                {
+                                  "format": "uuid",
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "default": null,
+                              "title": "Blueprint Id"
                             },
                             "wp_version": {
                               "anyOf": [
@@ -22282,7 +22359,6 @@
               {
                 "type": "string",
                 "enum": [
-                  "7.4",
                   "8.2",
                   "8.3",
                   "8.4",
@@ -22295,7 +22371,7 @@
             ],
             "title": "Php Version",
             "description": "PHP version",
-            "default": "8.4"
+            "default": "8.5"
           },
           "template_id": {
             "anyOf": [
@@ -22590,7 +22666,6 @@
           "version": {
             "type": "string",
             "enum": [
-              "7.4",
               "8.2",
               "8.3",
               "8.4",
@@ -23196,7 +23271,6 @@
               {
                 "type": "string",
                 "enum": [
-                  "7.4",
                   "8.2",
                   "8.3",
                   "8.4",
@@ -23209,7 +23283,7 @@
             ],
             "title": "Php Version",
             "description": "PHP version",
-            "default": "8.2"
+            "default": "8.5"
           },
           "storage_limit": {
             "anyOf": [
@@ -23261,6 +23335,22 @@
       },
       "SiteCreate": {
         "properties": {
+          "multisite_mode": {
+            "type": "string",
+            "enum": [
+              "disabled",
+              "subdirectory"
+            ],
+            "title": "Multisite Mode",
+            "description": "WordPress Multisite: subdirectory only. Subdomain networks are not supported. Internal accounts only.",
+            "default": "disabled"
+          },
+          "agency_site": {
+            "type": "boolean",
+            "title": "Agency Site",
+            "description": "Use the private free Agency site entitlement (approved workspace Owner JWT only).",
+            "default": false
+          },
           "domain": {
             "type": "string",
             "title": "Domain",
@@ -23305,7 +23395,6 @@
               {
                 "type": "string",
                 "enum": [
-                  "7.4",
                   "8.2",
                   "8.3",
                   "8.4",
@@ -23318,7 +23407,7 @@
             ],
             "title": "Php Version",
             "description": "PHP version",
-            "default": "8.4"
+            "default": "8.5"
           },
           "storage_limit": {
             "anyOf": [
@@ -23357,6 +23446,19 @@
             ],
             "title": "Template Id",
             "description": "Build this site from a template. Forces site_type=full_site and refuses subdomain / theme_slugs / active_theme_slug / plugin_slugs. The response task is the `site_create_from_template` orchestrator, not a `site_deploy` task."
+          },
+          "blueprint_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blueprint Id",
+            "description": "Build this site from a private Agency blueprint (workspace JWT session only; unavailable to API tokens)."
           },
           "subdomain": {
             "anyOf": [
@@ -24849,6 +24951,7 @@
           "limit_reached",
           "mcp_not_allowed",
           "method_not_allowed",
+          "multisite_operation_unsupported",
           "not_found",
           "oauth_consent_mismatch",
           "owner_2fa_required",
@@ -24866,7 +24969,7 @@
           "workspace_locked",
           "workspace_required"
         ],
-        "description": "Stable error code. New codes may be added; existing ones do not change meaning. `admin_2fa_enrollment_required`: Staff two-factor enrollment is required (admin only). `bad_request`: The request cannot be carried out as sent (400). `conflict`: The item's current state does not allow this (409). `disposable_email`: Sign-up with a temporary or blocked email domain is not allowed. `dns_records_exist`: The domain already has DNS records that would be replaced. `forbidden`: Not allowed (403). `gone`: The item is no longer available (410). `idempotency_in_progress`: A request with this Idempotency-Key is still running. `idempotency_key_reused`: This Idempotency-Key was used with a different request. `internal_error`: Something failed on our side (500). `ip_not_allowed`: The token is not allowed from this address. `limit_reached`: A plan or per-site limit has been reached. `mcp_not_allowed`: The workspace's plan does not include MCP access (`data.reason` says why). `method_not_allowed`: This method is not supported on this path (405). `not_found`: The item does not exist, or is not in this workspace (404). `oauth_consent_mismatch`: The MCP connection consent screen is stale or was opened by someone else; reload it. `owner_2fa_required`: The workspace Owner must turn on two-factor authentication first. `owner_only`: Only the workspace Owner can do this. `payload_too_large`: The request body is too large (413). `permission_denied`: The token or your role lacks `data.permission`. `rate_limited`: Too many requests; see Retry-After (429). `site_busy`: Another action is running on this site; retry when it finishes. `site_not_ready`: The site is not in a state that allows this yet. `token_wrong_workspace`: The token belongs to a different workspace than the one named. `unauthenticated`: Missing, invalid, expired or revoked credentials (401). `upstream_error`: The hosting server or a provider did not complete the action (502/503/504). `validation_error`: The request failed validation; `data` lists the fields (422). `workspace_2fa_required`: Two-factor authentication is required to work in this workspace. `workspace_locked`: The workspace is locked. `workspace_required`: A signed-in request did not name its workspace (X-Workspace-Id)."
+        "description": "Stable error code. New codes may be added; existing ones do not change meaning. `admin_2fa_enrollment_required`: Staff two-factor enrollment is required (admin only). `bad_request`: The request cannot be carried out as sent (400). `conflict`: The item's current state does not allow this (409). `disposable_email`: Sign-up with a temporary or blocked email domain is not allowed. `dns_records_exist`: The domain already has DNS records that would be replaced. `forbidden`: Not allowed (403). `gone`: The item is no longer available (410). `idempotency_in_progress`: A request with this Idempotency-Key is still running. `idempotency_key_reused`: This Idempotency-Key was used with a different request. `internal_error`: Something failed on our side (500). `ip_not_allowed`: The token is not allowed from this address. `limit_reached`: A plan or per-site limit has been reached. `mcp_not_allowed`: The workspace's plan does not include MCP access (`data.reason` says why). `method_not_allowed`: This method is not supported on this path (405). `multisite_operation_unsupported`: This operation is not supported for WordPress Multisite; use Network Admin. `not_found`: The item does not exist, or is not in this workspace (404). `oauth_consent_mismatch`: The MCP connection consent screen is stale or was opened by someone else; reload it. `owner_2fa_required`: The workspace Owner must turn on two-factor authentication first. `owner_only`: Only the workspace Owner can do this. `payload_too_large`: The request body is too large (413). `permission_denied`: The token or your role lacks `data.permission`. `rate_limited`: Too many requests; see Retry-After (429). `site_busy`: Another action is running on this site; retry when it finishes. `site_not_ready`: The site is not in a state that allows this yet. `token_wrong_workspace`: The token belongs to a different workspace than the one named. `unauthenticated`: Missing, invalid, expired or revoked credentials (401). `upstream_error`: The hosting server or a provider did not complete the action (502/503/504). `validation_error`: The request failed validation; `data` lists the fields (422). `workspace_2fa_required`: Two-factor authentication is required to work in this workspace. `workspace_locked`: The workspace is locked. `workspace_required`: A signed-in request did not name its workspace (X-Workspace-Id)."
       },
       "ErrorEnvelope": {
         "allOf": [
@@ -25408,6 +25511,54 @@
       },
       "SubscriptionRead": {
         "properties": {
+          "is_agency": {
+            "default": false,
+            "title": "Is Agency",
+            "type": "boolean"
+          },
+          "is_agency_permanent": {
+            "default": false,
+            "title": "Is Agency Permanent",
+            "type": "boolean"
+          },
+          "pending_agency_invoice_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Pending Agency Invoice Id"
+          },
+          "plan_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Plan Name"
+          },
+          "agency_package_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Agency Package Id"
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
@@ -25782,6 +25933,25 @@
       },
       "SiteRead": {
         "properties": {
+          "multisite_mode": {
+            "default": "disabled",
+            "enum": [
+              "disabled",
+              "subdirectory"
+            ],
+            "title": "Multisite Mode",
+            "type": "string"
+          },
+          "is_agency_site": {
+            "default": false,
+            "title": "Is Agency Site",
+            "type": "boolean"
+          },
+          "is_agency_entitled": {
+            "default": false,
+            "title": "Is Agency Entitled",
+            "type": "boolean"
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
@@ -25907,6 +26077,19 @@
             ],
             "default": null,
             "title": "Template Version"
+          },
+          "blueprint_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Blueprint Id"
           },
           "wp_version": {
             "anyOf": [
