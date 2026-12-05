@@ -7920,7 +7920,23 @@
                               "type": "boolean"
                             },
                             "rate_limiting": {
+                              "description": "Limit login attempts",
                               "title": "Rate Limiting",
+                              "type": "boolean"
+                            },
+                            "block_uploads_php": {
+                              "description": "No PHP execution from uploads",
+                              "title": "Block Uploads Php",
+                              "type": "boolean"
+                            },
+                            "block_user_enum": {
+                              "description": "Block user enumeration",
+                              "title": "Block User Enum",
+                              "type": "boolean"
+                            },
+                            "disable_file_editor": {
+                              "description": "Disable the wp-admin file editor",
+                              "title": "Disable File Editor",
                               "type": "boolean"
                             },
                             "real_ip": {
@@ -7952,6 +7968,9 @@
                             "block_wpadmin",
                             "security_headers",
                             "rate_limiting",
+                            "block_uploads_php",
+                            "block_user_enum",
+                            "disable_file_editor",
                             "real_ip",
                             "gzip",
                             "open_file_cache",
